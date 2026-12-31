@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accounts.spotify.com https://api.spotify.com; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Hitster — Player profile</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">Hitster</p>
+      <h1>Player profile</h1>
+      <p class="lede">Connect your own Spotify account on your own phone. Hitster never sees your Spotify password. This page derives a compact taste profile in your browser and discards your tokens and raw Spotify responses before showing a transfer code.</p>
+    </header>
+
+    <section id="configError" class="card error" hidden>
+      <h2>Companion page not configured</h2>
+      <p>The page is missing its public Client ID or HTTPS redirect URL. Deploy the built <code>companion/dist</code> folder and open the deployed HTTPS URL.</p>
+    </section>
+
+    <section id="connectSection" class="card" hidden>
+      <h2>Connect on your phone</h2>
+      <p>Spotify sign-in and consent happen in your phone browser. Use the Spotify account you want to bring to the game. Your account must be allowed for this personal Spotify app.</p>
+      <button id="connectButton" class="primary" type="button">Connect Spotify</button>
+      <p class="small muted">Only the <code>user-top-read</code> scope is requested. No password is entered into Hitster.</p>
+    </section>
+
+    <section id="statusMessage" class="card status" hidden aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="statusText">Connecting to Spotify on this phone and deriving your compact profile…</span>
+    </section>
+
+    <section id="errorBox" class="card error" hidden role="alert" aria-live="assertive">
+      <h2>Something needs attention</h2>
+      <p id="errorText"></p>
+    </section>
+
+    <section id="resultSection" class="card" hidden>
+      <h2>Your transfer code</h2>
+      <p id="discardNote" class="small muted">Tokens and raw Spotify responses were discarded on this phone. Nothing was uploaded to a Hitster server.</p>
+      <div id="profileSummary" class="summary"></div>
+
+      <h3>Show this QR to the Hitster owner</h3>
+      <div id="qrContainer" class="qr" aria-label="Transfer QR code"></div>
+      <p id="qrError" class="small error-text" hidden></p>
+
+      <h3>Or copy this text code</h3>
+      <label class="sr-only" for="transferCode">Transfer code</label>
+      <textarea id="transferCode" class="code-box" readonly rows="5" spellcheck="false" autocomplete="off"></textarea>
+      <div class="actions">
+        <button id="copyButton" class="primary" type="button">Copy code</button>
+        <span id="copyStatus" class="small muted" aria-live="polite"></span>
+      </div>
+      <button id="startOverButton" class="secondary" type="button">Start over / refresh on my phone</button>
+    </section>
+
+    <footer class="footer small muted">
+      Static page: no backend, no analytics, no server-side storage, no cookies. Temporary PKCE sign-in values stay in this tab's session storage and are cleared on return.
+    </footer>
+  </main>
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
